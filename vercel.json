@@ -1,0 +1,20 @@
+{
+  "buildCommand": "",
+  "installCommand": "",
+  "framework": null,
+  "functions": {
+    "api/copies.js": { "maxDuration": 30 },
+    "api/crank.js": { "maxDuration": 60 },
+    "api/fee.js": { "maxDuration": 5 },
+    "api/gate.js": { "maxDuration": 20 },
+    "api/intent.js": { "maxDuration": 60 },
+    "api/quote.js": { "maxDuration": 60 },
+    "api/rpc.js": { "maxDuration": 20 },
+    "api/stats.js": { "maxDuration": 30 },
+    "api/status.js": { "maxDuration": 15 },
+    "api/submit.js": { "maxDuration": 60 }
+  },
+  "headers": [
+    { "source": "/config.js", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }
+  ]
+}

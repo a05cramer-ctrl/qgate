@@ -1,0 +1,713 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>QUANTUM GATE ($QGATE) · The real QTC. From Phantom.</title>
+<meta name="description" content="Swap SOL into the real QTC, the quantum-safe coin on Quantus, straight from Phantom through NEAR Intents. Every QTC on pump.fun is a copy.">
+<meta name="theme-color" content="#070707">
+<meta property="og:type" content="website">
+<meta property="og:title" content="QUANTUM GATE · The real QTC. From Phantom.">
+<meta property="og:description" content="Swap SOL into the real QTC, the quantum-safe coin on Quantus, straight from Phantom through NEAR Intents.">
+<meta property="og:image" content="@BASE@/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="QUANTUM GATE · The real QTC. From Phantom.">
+<meta name="twitter:description" content="Swap SOL into the real QTC on Quantus, straight from Phantom.">
+<meta name="twitter:image" content="@BASE@/og.jpg">
+<link rel="icon" type="image/png" href="/favicon-64.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script src="/config.js"></script>
+<style>
+/*@FONTS@*/
+:root{--bg:#070707;--s1:#0E0E0E;--s2:#131313;--s3:#1A1A1A;--line:#1F1F1F;--line2:#2A2A2A;--t1:#FFFFFF;--t2:#A9ABB0;--t3:#6B6E75;--lime:#CEFD48;--lime-d:#6A8227;--g:'Grotesk',ui-sans-serif,system-ui,sans-serif;--m:'Mono',ui-monospace,SFMono-Regular,Menlo,monospace;--step:6px}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html,body{overflow-x:clip}
+html{background:var(--bg);color:var(--t1);-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font:500 16px/1.5 var(--g);min-height:100vh;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+::selection{background:var(--lime);color:#070707}
+.wrap{width:100%;max-width:1240px;margin:0 auto;padding:0 32px}
+.mono{font-family:var(--m)}
+.lime{color:var(--lime)}
+.sq{display:inline-block;width:8px;height:8px;background:var(--lime);flex:none}
+.kick{font:500 12px/1 var(--m);letter-spacing:.12em;text-transform:uppercase;color:var(--t2);display:flex;align-items:center;gap:10px}
+/* notched pixel corners */
+.px{clip-path:polygon(0 var(--step),var(--step) var(--step),var(--step) 0,calc(100% - var(--step)) 0,calc(100% - var(--step)) var(--step),100% var(--step),100% calc(100% - var(--step)),calc(100% - var(--step)) calc(100% - var(--step)),calc(100% - var(--step)) 100%,var(--step) 100%,var(--step) calc(100% - var(--step)),0 calc(100% - var(--step)))}
+
+/* ---------- nav ---------- */
+.nav{position:sticky;top:0;z-index:20;background:rgba(7,7,7,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.navin{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-width:0}
+#logo{width:24px;height:28px;display:block;flex:none;shape-rendering:crispEdges}
+.wm{font:700 17px/1 var(--g);letter-spacing:.02em;white-space:nowrap}
+.wm i{font-style:normal;color:var(--t3);font-family:var(--m);font-weight:500;font-size:12px;letter-spacing:.06em;margin-left:8px}
+.links{display:flex;align-items:center;gap:26px;font:500 13px/1 var(--m);letter-spacing:.04em;text-transform:uppercase}
+.links a{color:var(--t2);text-decoration:none}
+.links a:hover{color:var(--t1)}
+.links .buy{color:#070707;background:var(--lime);padding:11px 14px;--step:4px}
+.links .buy:hover{color:#070707;background:#DBFF72}
+
+/* ---------- hero ---------- */
+.hero{padding:56px 0 72px;border-bottom:1px solid var(--line)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:56px;align-items:start}
+.hcopy{padding-top:52px;min-width:0}
+h1{font:700 clamp(44px,5.7vw,84px)/.93 var(--g);letter-spacing:-.045em;margin:22px 0 26px}
+h1 span{display:block}
+.sub{font-size:19px;line-height:1.5;color:var(--t2);max-width:31em}
+.sub b{color:var(--t1);font-weight:500}
+.facts{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:36px;border-top:1px solid var(--line2);max-width:520px}
+.facts li{padding:16px 14px 0 0;min-width:0}
+.facts li+li{padding-left:16px;border-left:1px solid var(--line2)}
+.facts b{display:block;font:700 24px/1.1 var(--g);letter-spacing:-.02em}
+.facts span{font:500 11px/1.4 var(--m);letter-spacing:.08em;text-transform:uppercase;color:var(--t3)}
+.ca{margin-top:30px;display:flex;align-items:center;gap:10px;max-width:520px;background:var(--s1);border:1px solid var(--line2);padding:8px 8px 8px 14px;font:500 12px/1 var(--m);color:var(--t3);min-width:0}
+.ca code{color:var(--t1);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0;font:500 13px/1 var(--m)}
+.ca button{background:var(--s3);padding:9px 12px;font:500 12px/1 var(--m);text-transform:uppercase;letter-spacing:.06em;color:var(--t1)}
+
+/* the gate: the app card standing inside a pixel archway */
+.gatewrap{position:relative;--c:10px;padding:calc(var(--c)*8) calc(var(--c)*3) calc(var(--c)*3);min-width:0}
+.arch{position:absolute;inset:0;pointer-events:none}
+.arch svg{display:block;width:100%;height:100%;shape-rendering:crispEdges}
+.card{position:relative;background:var(--s1);border:1px solid var(--line2);padding:22px 22px 20px;min-width:0}
+.card-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;min-height:34px}
+.lbl{font:500 12px/1 var(--m);letter-spacing:.12em;text-transform:uppercase;color:var(--t2);display:flex;align-items:center;gap:10px}
+.who{display:flex;align-items:center;gap:8px;font:500 12px/1 var(--m);color:var(--t2);min-width:0}
+.who code{color:var(--t1);font:500 12px/1 var(--m)}
+.who button{color:var(--t3);font:500 11px/1 var(--m);text-transform:uppercase;letter-spacing:.06em;padding:6px 0 6px 6px}
+.who button:hover{color:var(--t1)}
+.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--lime);color:#070707;font:700 15px/1 var(--g);letter-spacing:-.005em;padding:14px 18px;--step:5px;white-space:nowrap;transition:background .15s}
+.btn:hover:not(:disabled){background:#DBFF72}
+.btn:disabled{background:var(--s3);color:var(--t3);cursor:not-allowed}
+.btn.ghost{background:var(--s3);color:var(--t1)}
+.btn.ghost:hover:not(:disabled){background:#242424}
+.btn.sm{padding:10px 12px;font-size:13px;--step:4px}
+.bal{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;border:1px solid var(--lime-d);background:#0F1407;padding:12px 14px;margin-bottom:16px;font-size:14px;color:var(--t2)}
+.bal b{color:var(--lime);font-weight:700}
+.bal p{flex:1 1 220px;min-width:0}
+.bal .acts{display:flex;gap:8px;flex-wrap:wrap}
+.field{margin-bottom:16px;min-width:0}
+.flabel{display:flex;justify-content:space-between;gap:10px;font:500 11px/1 var(--m);letter-spacing:.1em;text-transform:uppercase;color:var(--t3);margin-bottom:8px}
+.flabel span{text-transform:none;letter-spacing:.02em;color:var(--t2)}
+.seg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
+.seg button{text-align:left;background:var(--s2);border:1px solid var(--line2);padding:12px 12px 11px;min-width:0;display:flex;flex-direction:column;gap:5px}
+.seg button b{font:700 15px/1.15 var(--g);display:flex;align-items:center;gap:8px}
+.seg button b i{width:8px;height:8px;border:1px solid var(--t3);flex:none}
+.seg button small{font:500 11px/1.3 var(--m);color:var(--t3)}
+.seg button.on{border-color:var(--lime);background:#10140A}
+.seg button.on b i{background:var(--lime);border-color:var(--lime)}
+.inp{position:relative;display:flex;align-items:center;background:var(--bg);border:1px solid var(--line2);min-width:0}
+.inp:focus-within{border-color:#4A4C52}
+.inp input{flex:1;min-width:0;background:none;border:0;outline:0;padding:13px 14px;font:500 14px/1.2 var(--m)}
+.inp .hint{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--t3);font:500 14px/1 var(--m);pointer-events:none;white-space:nowrap;overflow:hidden;max-width:calc(100% - 28px)}
+.inp.amt input{font:700 24px/1.1 var(--g);padding:12px 14px;letter-spacing:-.01em}
+.inp .unit{font:500 13px/1 var(--m);color:var(--t2);padding:0 14px;letter-spacing:.06em}
+.err{font:500 12px/1.4 var(--m);color:#FF8A7A;margin-top:7px}
+.note{font-size:13px;color:var(--t2);background:var(--s2);border:1px solid var(--line);padding:11px 12px;line-height:1.45}
+.note code{font:500 12px/1 var(--m);color:var(--t1)}
+.chips{display:flex;gap:6px;margin-top:8px}
+.chips button{font:500 12px/1 var(--m);color:var(--t2);background:var(--s2);border:1px solid var(--line2);padding:8px 11px}
+.chips button:hover{color:var(--t1);border-color:#3A3C42}
+.out{display:flex;align-items:baseline;gap:10px;padding:16px 0 14px;border-top:1px solid var(--line);flex-wrap:wrap;min-width:0}
+.olbl{font:500 12px/1 var(--m);letter-spacing:.08em;text-transform:uppercase;color:var(--t3)}
+.oval{font:700 34px/1 var(--g);letter-spacing:-.03em;min-width:0;overflow-wrap:anywhere}
+.ounit{font:700 16px/1 var(--g);color:var(--lime)}
+.oval.wait{color:var(--t3)}
+.qnote{flex-basis:100%;font:500 12px/1.4 var(--m);color:var(--t3)}
+.meta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:16px}
+.meta div{background:var(--s1);padding:10px 12px;min-width:0}
+.meta dt{font:500 11px/1.2 var(--m);letter-spacing:.08em;text-transform:uppercase;color:var(--t3)}
+.meta dd{font:500 14px/1.4 var(--m);margin-top:4px;overflow-wrap:anywhere}
+.steps{list-style:none;display:grid;gap:8px}
+.step{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--s2);border:1px solid var(--line2);padding:12px}
+.step .n{width:34px;height:34px;display:grid;place-items:center;background:var(--s3);font:700 15px/1 var(--m);color:var(--t2)}
+.step b{font:700 16px/1.2 var(--g);display:block}
+.step p b{display:inline;font:inherit;font-weight:700}
+.step p{font-size:13px;line-height:1.4;color:var(--t2);margin-top:3px}
+.step.active{border-color:#3C3F45}
+.step.active .n{background:var(--t1);color:#070707}
+.step.done .n{background:var(--lime);color:#070707}
+.step.done{border-color:var(--lime-d)}
+.step.work .n{animation:blink 1s steps(2,jump-none) infinite}
+@keyframes blink{50%{background:var(--lime);color:#070707}}
+.step a{color:var(--lime);text-decoration:none;font:500 12px/1 var(--m)}
+.track{margin-top:12px;border:1px solid var(--line2);background:var(--bg);padding:12px 14px;font:500 12px/1.6 var(--m);color:var(--t2)}
+.track b{color:var(--t1);font-weight:500}
+.track .ok{color:var(--lime)}
+.track a{color:var(--lime);text-decoration:none}
+.track code{color:var(--t1);overflow-wrap:anywhere;word-break:break-all}
+.msg{margin-top:12px;font:500 13px/1.45 var(--m);color:#FF8A7A;overflow-wrap:anywhere}
+.msg a{color:var(--t1)}
+.fine{margin-top:12px;font:500 11px/1.5 var(--m);color:var(--t3)}
+
+/* ---------- sections ---------- */
+.sec{padding:96px 0;border-bottom:1px solid var(--line)}
+.sh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:44px}
+h2{font:700 clamp(34px,4.2vw,58px)/1 var(--g);letter-spacing:-.04em;margin-top:18px}
+.lede{color:var(--t2);font-size:17px;max-width:34em}
+.cmp{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:16px;align-items:start}
+.real{background:#0F1407;border:1px solid var(--lime);padding:22px;position:sticky;top:88px;min-width:0}
+.tag{display:inline-flex;align-items:center;gap:8px;font:500 11px/1 var(--m);letter-spacing:.12em;text-transform:uppercase;padding:7px 9px}
+.real .tag{background:var(--lime);color:#070707}
+.real h3{font:700 40px/1 var(--g);letter-spacing:-.03em;margin:18px 0 4px}
+.real .nm{color:var(--t2);font-size:15px}
+.real dl{margin-top:20px;border-top:1px solid #26300F}
+.real dl div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid #26300F}
+.real dt{font:500 11px/1.5 var(--m);letter-spacing:.08em;text-transform:uppercase;color:#8EA35A}
+.real dd{font-size:14px;color:var(--t1);min-width:0;overflow-wrap:anywhere}
+.real dd code{font:500 12px/1.5 var(--m)}
+.real .btn{margin-top:18px;width:100%}
+.copies{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;min-width:0}
+.copy{background:var(--s1);border:1px solid var(--line2);padding:16px;min-width:0;display:flex;flex-direction:column;gap:12px}
+.copy .tag{background:var(--s3);color:var(--t2);align-self:flex-start}
+.copy .tag em{font-style:normal;color:#FF8A7A}
+.copy .row{display:flex;align-items:center;gap:10px;min-width:0}
+.copy img,.copy .ph{width:36px;height:36px;flex:none;background:var(--s3);image-rendering:auto;filter:grayscale(1) contrast(.9);opacity:.8}
+.copy .nm{min-width:0}
+.copy .nm b{display:block;font:700 16px/1.2 var(--g);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.copy .nm span{font:500 12px/1.3 var(--m);color:var(--t3)}
+.copy dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;border-top:1px solid var(--line);padding-top:10px}
+.copy dt{font:500 10px/1.3 var(--m);letter-spacing:.1em;text-transform:uppercase;color:var(--t3)}
+.copy dd{font:500 13px/1.4 var(--m);color:var(--t2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.copy a{color:inherit;text-decoration:none}
+.copy a:hover{color:var(--t1)}
+.sk{background:linear-gradient(90deg,var(--s2) 0,var(--s3) 50%,var(--s2) 100%);background-size:200% 100%;animation:sk 1.2s steps(8) infinite}
+@keyframes sk{to{background-position:-200% 0}}
+.copy.skc{height:154px}
+.empty{grid-column:1/-1;border:1px dashed var(--line2);padding:22px;color:var(--t2);font-size:15px}
+.cnt{font:500 12px/1 var(--m);color:var(--t3);margin-top:14px}
+
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid var(--line2)}
+.how li{list-style:none;padding:28px 26px 30px;min-width:0;position:relative}
+.how li+li{border-left:1px solid var(--line2)}
+.how .ic{width:56px;height:56px;display:block;margin-bottom:28px;shape-rendering:crispEdges}
+.how .k{font:500 12px/1 var(--m);letter-spacing:.12em;color:var(--t3)}
+.how h3{font:700 30px/1.05 var(--g);letter-spacing:-.03em;margin:10px 0 12px}
+.how p{color:var(--t2);font-size:15.5px;line-height:1.55}
+
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.st{background:var(--s1);border:1px solid var(--line2);padding:24px;min-width:0}
+.st dt{font:500 12px/1.3 var(--m);letter-spacing:.1em;text-transform:uppercase;color:var(--t3)}
+.st dd{font:700 clamp(36px,4vw,54px)/1 var(--g);letter-spacing:-.04em;margin-top:22px;min-height:54px;overflow-wrap:anywhere}
+.st dd .sk{display:block;height:46px;width:60%}
+.st small{display:block;margin-top:12px;font:500 12px/1.45 var(--m);color:var(--t3)}
+.st small a{color:var(--t2)}
+
+footer{padding:40px 0 56px}
+.fgrid{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font:500 12px/1.7 var(--m);color:var(--t3)}
+.fgrid a{color:var(--t2);text-decoration:none}
+.fgrid a:hover{color:var(--t1)}
+.flinks{display:flex;gap:18px;flex-wrap:wrap}
+
+/* ---------- intro ---------- */
+#intro{position:fixed;inset:0;z-index:50;background:var(--bg)}
+#intro canvas{position:absolute;inset:0;width:100%;height:100%}
+#skip{position:fixed;right:18px;bottom:18px;z-index:51;font:500 11px/1 var(--m);letter-spacing:.12em;text-transform:uppercase;color:var(--t2);background:var(--s2);border:1px solid var(--line2);padding:9px 12px}
+#skip:hover{color:var(--t1)}
+/* reveal: the page builds in a stagger once the intro hands off */
+.rv{opacity:0;transform:translateY(10px)}
+body.ready .rv{opacity:1;transform:none;transition:opacity .32s cubic-bezier(.2,.7,.2,1),transform .32s cubic-bezier(.2,.7,.2,1)}
+body.ready .rv.d1{transition-delay:.07s}body.ready .rv.d2{transition-delay:.14s}body.ready .rv.d3{transition-delay:.21s}body.ready .rv.d4{transition-delay:.28s}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}body.ready .rv{transition:none}.sk{animation:none}.step.work .n{animation:none}}
+
+/* ---------- responsive ---------- */
+@media (max-width:1080px){
+  .hgrid{grid-template-columns:minmax(0,1fr);gap:24px}
+  .hcopy{padding-top:8px}
+  .gatewrap{max-width:600px}
+  .cmp{grid-template-columns:minmax(0,1fr)}
+  .real{position:relative;top:0}
+  .copies{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  .wrap{padding:0 16px}
+  .links a:not(.buy){display:none}
+  .wm i{display:none}
+  .hero{padding:28px 0 48px}
+  h1{margin:16px 0 18px}
+  .sub{font-size:16.5px}
+  .facts b{font-size:20px}
+  .facts li+li{padding-left:12px}
+  .gatewrap{--c:6px}
+  .card{padding:16px 14px 14px}
+  .seg button{padding:10px 9px}
+  .seg button b{font-size:14px}
+  .step{grid-template-columns:30px minmax(0,1fr);padding:11px}
+  .step .n{width:30px;height:30px}
+  .step .btn{grid-column:1/-1}
+  .oval{font-size:30px}
+  .sec{padding:64px 0}
+  .sh{grid-template-columns:minmax(0,1fr);gap:14px;margin-bottom:28px}
+  .copies{grid-template-columns:minmax(0,1fr)}
+  .how{grid-template-columns:minmax(0,1fr)}
+  .how li+li{border-left:0;border-top:1px solid var(--line2)}
+  .stats{grid-template-columns:minmax(0,1fr)}
+  .st dd{margin-top:14px}
+}
+</style>
+</head>
+<body>
+<div id="intro" hidden><canvas id="ic"></canvas></div>
+<button id="skip" hidden>Skip</button>
+
+<header class="nav"><div class="wrap navin">
+  <a class="brand" href="#top" aria-label="QUANTUM GATE"><svg id="logo" viewBox="0 0 12 14" aria-hidden="true"><!--@MARKRECTS@--></svg><span class="wm">QUANTUM GATE<i>$QGATE</i></span></a>
+  <nav class="links">
+    <a href="#copies">Copies</a><a href="#how">How it works</a><a href="#stats">Stats</a>
+    <a id="nx" target="_blank" rel="noopener" hidden>X</a><a id="nchart" target="_blank" rel="noopener" hidden>Chart</a>
+    <a id="nbuy" class="buy px" target="_blank" rel="noopener" hidden>Buy $QGATE</a>
+  </nav>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap hgrid">
+  <div class="hcopy">
+    <p class="kick rv"><span class="sq"></span>Quantus · NEAR Intents · Phantom</p>
+    <h1 class="rv d1"><span>The real QTC.</span><span class="lime">From Phantom.</span></h1>
+    <p class="sub rv d2">QTC is <b>Quantus</b>, the quantum-safe chain. Every “QTC” on pump.fun is a copy. This gate moves your SOL into the real one through <b>NEAR Intents</b>: two Phantom signatures, no bridge site, no new wallet to fund.</p>
+    <ul class="facts rv d3">
+      <li><b>21M</b><span>hard cap</span></li>
+      <li><b>ML-DSA</b><span>post-quantum sigs</span></li>
+      <li><b>PoW L1</b><span>its own chain</span></li>
+    </ul>
+    <div class="ca rv d4" id="ca" hidden><span>CA</span><code id="caText"></code><button id="caCopy" type="button">Copy</button></div>
+  </div>
+
+  <div class="gatewrap rv d2" id="gatewrap">
+    <div class="arch" id="arch" aria-hidden="true"></div>
+    <div class="card" id="app">
+      <div class="card-h">
+        <span class="lbl"><span class="sq"></span>The gate</span>
+        <button class="btn ghost sm px" id="connect" type="button">Connect Phantom</button>
+        <div class="who" id="who" hidden><code id="whoAddr"></code><button id="disc" type="button">Disconnect</button></div>
+      </div>
+
+      <div class="bal" id="gateBal" hidden>
+        <p><b id="gateBalAmt"></b> SOL is already in your gate.</p>
+        <div class="acts"><button class="btn sm px" id="balOpen" type="button">Open the gate</button><button class="btn ghost sm px" id="balBack" type="button">Send it back to my Phantom</button></div>
+      </div>
+
+      <div class="field">
+        <div class="flabel">Arrive as</div>
+        <div class="seg" role="radiogroup" aria-label="Destination">
+          <button type="button" role="radio" aria-checked="true" class="on" data-dest="quantus"><b><i></i>Real QTC</b><small>on Quantus · ~67 s</small></button>
+          <button type="button" role="radio" aria-checked="false" data-dest="solana"><b><i></i>QTC on Solana</b><small>to this Phantom · ~9 s</small></button>
+        </div>
+      </div>
+
+      <div class="field" id="qzField">
+        <label class="flabel" for="qz">Your Quantus address</label>
+        <div class="inp"><input id="qz" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="qzErr"><span class="hint" id="qzHint">qz… from your Quantus wallet</span></div>
+        <p class="err" id="qzErr" hidden></p>
+      </div>
+      <div class="field" id="solField" hidden>
+        <p class="note">QTC lands in the connected Phantom as the NEAR Intents token <code>Bn9o…68T8</code>, the Solana form of the real QTC.</p>
+      </div>
+
+      <div class="field">
+        <label class="flabel" for="amt">Load <span id="walletBal"></span></label>
+        <div class="inp amt"><input id="amt" inputmode="decimal" autocomplete="off" value="0.25"><span class="unit">SOL</span></div>
+        <div class="chips"><button type="button" data-a="0.1">0.1</button><button type="button" data-a="0.5">0.5</button><button type="button" data-a="1">1</button><button type="button" data-a="max" id="maxBtn" hidden>Max</button></div>
+        <p class="err" id="amtErr" hidden></p>
+      </div>
+
+      <div class="out" aria-live="polite"><span class="olbl">You get ≈</span><span class="oval wait" id="outVal">…</span><span class="ounit" id="outUnit">QTC</span><span class="qnote" id="qNote" hidden></span></div>
+      <dl class="meta"><div><dt>Gate fee 0.5%</dt><dd id="feeTxt">—</dd></div><div><dt>Arrives in</dt><dd id="etaTxt">~67 s</dd></div></dl>
+
+      <ol class="steps">
+        <li class="step active" id="s1"><span class="n">1</span><div><b>Load the gate</b><p id="s1t">Your SOL goes into your own NEAR Intents account. One Phantom transaction.</p></div><button class="btn px" id="b1" type="button">Connect Phantom</button></li>
+        <li class="step" id="s2"><span class="n">2</span><div><b>Open the gate</b><p id="s2t">Sign one message. The SOL in your gate swaps into QTC and is sent out.</p></div><button class="btn px" id="b2" type="button" disabled>Open the gate</button></li>
+      </ol>
+      <div class="track" id="track" hidden></div>
+      <p class="msg" id="msg" role="alert" hidden></p>
+      <p class="fine">Routed by NEAR Intents 1Click. If a swap cannot fill, the SOL is refunded to your gate and you can send it back to Phantom.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" id="copies"><div class="wrap">
+  <div class="sh">
+    <div><p class="kick"><span class="sq"></span>01 · Copies</p><h2>Same ticker.<br>Not the coin.</h2></div>
+    <p class="lede">Solana tokens calling themselves QTC or Quantus, read live from Jupiter. None of them is Quantus, and none of them can be swapped into it. The real QTC is on the left.</p>
+  </div>
+  <div class="cmp">
+    <article class="real px" style="--step:8px">
+      <span class="tag"><span class="sq" style="background:#070707"></span>Real · QTC</span>
+      <h3>QTC</h3>
+      <p class="nm">Quantus Network</p>
+      <dl>
+        <div><dt>Chain</dt><dd>Quantus, its own proof-of-work L1</dd></div>
+        <div><dt>Signatures</dt><dd>ML-DSA (post-quantum)</dd></div>
+        <div><dt>Supply</dt><dd>21,000,000 cap</dd></div>
+        <div><dt>Intents id</dt><dd><code>nep141:qtc.omft.near</code></dd></div>
+        <div><dt>On Solana</dt><dd><code>Bn9oW3…ry68T8</code><br>issued by NEAR Intents, 1:1 with QTC</dd></div>
+      </dl>
+      <a class="btn px" href="#top">Swap SOL into it</a>
+    </article>
+    <div>
+      <div class="copies" id="copyGrid" aria-busy="true"></div>
+      <p class="cnt" id="copyCnt" hidden></p>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" id="how"><div class="wrap">
+  <div class="sh">
+    <div><p class="kick"><span class="sq"></span>02 · How the gate works</p><h2>Load. Open.<br>Arrive.</h2></div>
+    <p class="lede">Two signatures in Phantom. Nothing to install, no bridge to babysit. If a step stops halfway, your SOL waits in your gate until you open it or send it back.</p>
+  </div>
+  <ol class="how">
+    <li><svg class="ic" viewBox="0 0 7 7" aria-hidden="true"><rect x="0" y="2" width="3" height="3" fill="#9945FF"/><rect x="1" y="3" width="2" height="2" fill="#14F195"/><rect x="5" y="0" width="1" height="7" fill="#FFFFFF"/><rect x="6" y="0" width="1" height="7" fill="#8A8D93"/></svg><span class="k">STEP 1</span><h3>Load</h3><p>Pick where QTC should arrive and how much SOL to use. Phantom sends that SOL into a NEAR Intents account that only your key controls.</p></li>
+    <li><svg class="ic" viewBox="0 0 7 7" aria-hidden="true"><rect x="0" y="0" width="7" height="1" fill="#FFFFFF"/><rect x="0" y="1" width="1" height="6" fill="#C9CBCF"/><rect x="6" y="1" width="1" height="6" fill="#C9CBCF"/><rect x="3" y="3" width="1" height="1" fill="#CEFD48"/><rect x="2" y="3" width="1" height="1" fill="#6A8227"/></svg><span class="k">STEP 2</span><h3>Open</h3><p>Phantom asks you to sign one message. That signature trades the SOL in your gate for QTC at the quoted price, with 1% slippage at most.</p></li>
+    <li><svg class="ic" viewBox="0 0 7 7" aria-hidden="true"><rect x="2" y="1" width="3" height="3" fill="#CEFD48"/><rect x="0" y="6" width="7" height="1" fill="#6A8227"/><rect x="1" y="5" width="5" height="1" fill="#2C3613"/></svg><span class="k">STEP 3</span><h3>Arrive</h3><p>QTC lands on Quantus in about a minute, or in your Phantom as Solana QTC in seconds. The page shows the transaction hashes when it does.</p></li>
+  </ol>
+</div></section>
+
+<section class="sec" id="stats"><div class="wrap">
+  <div class="sh">
+    <div><p class="kick"><span class="sq"></span>03 · Live</p><h2>Every fee buys<br>and burns $QGATE.</h2></div>
+    <p class="lede">The 0.5% gate fee goes to one wallet. Every hour it buys $QGATE and burns it. These numbers are read from that wallet's history on Solana.</p>
+  </div>
+  <dl class="stats" id="statGrid" aria-busy="true">
+    <div class="st"><dt>Gates opened</dt><dd id="stGates"><span class="sk"></span></dd><small>Loads that paid the fee</small></div>
+    <div class="st"><dt>SOL fees collected</dt><dd id="stFees"><span class="sk"></span></dd><small id="stFeesUsd">Into the fee wallet</small></div>
+    <div class="st"><dt>$QGATE burned</dt><dd id="stBurn"><span class="sk"></span></dd><small id="stWallet">Bought and burned hourly</small></div>
+  </dl>
+</div></section>
+</main>
+
+<footer><div class="wrap fgrid">
+  <div>QUANTUM GATE · QTC by <a href="https://www.quantus.com" target="_blank" rel="noopener">Quantus</a> · swaps by <a href="https://docs.near-intents.org" target="_blank" rel="noopener">NEAR Intents 1Click</a> · token data by <a href="https://jup.ag" target="_blank" rel="noopener">Jupiter</a><br>Not financial advice. Check the address you paste: a swap sent to the wrong Quantus address cannot be pulled back.</div>
+  <div class="flinks" id="flinks"></div>
+</div></footer>
+
+<script>
+/* intro: a SOL block slides into the archway, crosses the threshold and is quantized into the
+   lime QTC block, then the gate flies into the nav logo while the page builds in */
+(function(){
+  const CELLS=/*@MARK@*/[];
+  const intro=document.getElementById('intro'),skip=document.getElementById('skip'),cv=document.getElementById('ic'),logo=document.getElementById('logo');
+  const done=()=>{if(window.__qgDone)return;window.__qgDone=1;logo.style.visibility='';intro.hidden=true;skip.hidden=true;document.body.classList.add('ready');try{sessionStorage.setItem('qg.intro','1')}catch(e){}};
+  window.__qgFinish=done;
+  let seen=false;try{seen=sessionStorage.getItem('qg.intro')==='1'}catch(e){}
+  const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(seen||rm||!CELLS.length){done();return}
+  intro.hidden=false;skip.hidden=false;logo.style.visibility='hidden';
+  const ctx=cv.getContext('2d');let W,H,DPR;
+  const fit=()=>{DPR=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);ctx.setTransform(DPR,0,0,DPR,0,0);ctx.imageSmoothingEnabled=false};fit();
+  const cl=t=>t<0?0:t>1?1:t;
+  const eo=t=>{t=cl(t);return 1-Math.pow(1-t,3)};               /* cubic out */
+  const eio=t=>{t=cl(t);return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}; /* cubic in-out */
+  const ARCH=CELLS.filter(c=>c[3]==='a'),FLOOR=CELLS.filter(c=>c[3]==='f');
+  const SUB=4; /* the moving block is 2x2 cells = 8x8 sub-squares of half a cell... 4 per cell side */
+  const N=2*SUB;
+  const lerpC=(a,b,t)=>{const p=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16));const A=p(a),B=p(b);return'rgb('+A.map((v,i)=>Math.round(v+(B[i]-v)*t)).join(',')+')'};
+  /* Solana gradient across the block, purple to green, diagonal */
+  const SOLC=[];for(let j=0;j<N;j++){SOLC[j]=[];for(let i=0;i<N;i++){const t=(i+j)/(2*N-2);SOLC[j][i]=t<.62?lerpC('#9945FF','#7B6CF0',t/.62):lerpC('#7B6CF0','#14F195',(t-.62)/.38)}}
+  /* per-sub-square snap delay (deterministic) */
+  const DL=[];let s=11;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;for(let k=0;k<N*N;k++)DL.push(rnd()*0.06);
+  const T=2.3, HAND=1.5;
+  function frame(t){
+    const hand=t>=HAND;
+    if(hand){if(!window.__qgReveal){window.__qgReveal=1;document.body.classList.add('ready')}intro.style.background='transparent'}else intro.style.background='';
+    ctx.clearRect(0,0,W,H);
+    if(!hand){ctx.fillStyle='#070707';ctx.fillRect(0,0,W,H)}
+    /* the gate at centre, then flown into the nav logo */
+    const big=Math.min(W*0.62,H*0.56)/14, gx=Math.round((W-12*big)/2), gy=Math.round((H-14*big)/2);
+    const lr=logo.getBoundingClientRect(), lu=lr.width/12;
+    const f=eio((t-HAND)/(T-HAND-0.08));
+    const u=big+(lu-big)*f, ox=gx+(lr.left-gx)*f, oy=gy+(lr.top-gy)*f;
+    const R=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),Math.max(1,Math.round(x+w)-Math.round(x)),Math.max(1,Math.round(y+h)-Math.round(y)))};
+    for(const c of ARCH)R(ox+c[0]*u,oy+c[1]*u,u,u,c[2]);
+    /* the floor lights up when the block lands */
+    const fl=cl((t-1.12)/0.3);
+    for(const c of FLOOR){const step=Math.floor(fl*4)/4;R(ox+c[0]*u,oy+c[1]*u,u,u,step<=0?'#161616':lerpC('#161616',c[2],step))}
+    /* the block: travels from off-screen left to its cell (5,6); sub-squares past the threshold
+       (the arch's inner edge, column 2) snap to the half-cell grid and turn lime */
+    const startX=(-ox/u)-3;
+    /* keyframes: off-screen left at 0, at the pillar by 0.55 s, settled in the opening by 1.15 s */
+    const bx=t<0.55?startX+(0-startX)*(t/0.55):5*eo((t-0.55)/0.6), by=6;
+    const thr=2;
+    const sz=u/SUB;
+    const qx=Math.round(bx*SUB)/SUB;              /* the block moves in whole sub-square steps */
+    for(let j=0;j<N;j++)for(let i=0;i<N;i++){
+      const x=qx+i/SUB, y=by+j/SUB, k=j*N+i;
+      const q=cl((x-thr-DL[k]*8)/0.5);             /* 0..1: how far past the threshold this square is */
+      const col=t>=1.15||q>=1?'#CEFD48':q>0.5?'#B9E64A':q>0?lerpC('#7B6CF0','#CEFD48',0.35):SOLC[j][i];
+      R(ox+x*u,oy+y*u,sz,sz,col);
+    }
+  }
+  let t0=null,raf=0;
+  const loop=now=>{if(window.__qgStop)return;if(t0===null)t0=now;const t=(now-t0)/1000;frame(Math.min(t,T));if(t<T)raf=requestAnimationFrame(loop);else done()};
+  const go=()=>{raf=requestAnimationFrame(loop)};
+  window.__qgFrame=frame;
+  (document.fonts&&document.fonts.ready?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,500))]):Promise.resolve()).then(go);
+  const stop=()=>{cancelAnimationFrame(raf);window.__qgStop=1;done()};
+  skip.addEventListener('click',stop);['keydown','wheel','touchstart','pointerdown'].forEach(e=>addEventListener(e,stop,{once:true,passive:true}));
+  addEventListener('resize',fit);
+})();
+</script>
+
+<script type="module">
+const $=id=>document.getElementById(id);
+const CFG=window.QGATE_CFG||{};
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const okUrl=u=>typeof u==='string'&&/^https:\/\//.test(u);
+
+/* ---- links from config.js: hidden while empty ---- */
+(function links(){
+  const set=(el,url,label)=>{if(okUrl(url)){el.href=url;el.hidden=false;if(label)el.textContent=label}};
+  set($('nx'),CFG.X);set($('nchart'),CFG.CHART);set($('nbuy'),CFG.BUY,'Buy $'+(CFG.TICKER||'QGATE'));
+  const fl=$('flinks');const add=(url,t)=>{if(okUrl(url)){const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.textContent=t;fl.appendChild(a)}};
+  add(CFG.X,'X');add(CFG.BUY,CFG.PAD||'pump.fun');add(CFG.CHART,'Chart');
+  if(typeof CFG.CA==='string'&&/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(CFG.CA)){$('caText').textContent=CFG.CA;$('ca').hidden=false;
+    $('caCopy').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(CFG.CA).then(()=>{$('caCopy').textContent='Copied';setTimeout(()=>$('caCopy').textContent='Copy',1400)})}}
+})();
+
+/* ---- the pixel archway around the app card ---- */
+function drawArch(){
+  const wrap=$('gatewrap'),box=$('arch');
+  const c=parseFloat(getComputedStyle(wrap).getPropertyValue('--c'))||10;
+  const w=wrap.clientWidth,h=wrap.clientHeight;
+  const cols=Math.floor(w/c),rows=Math.floor(h/c);
+  const off=[Math.floor(cols*0.3),Math.floor(cols*0.2),Math.floor(cols*0.12),Math.floor(cols*0.065),3,1,0];   /* crown steps */
+  const outer=r=>r<off.length?off[r]:0;
+  const inner=r=>r<2?Infinity:outer(r-2)+2;                                     /* the opening's edge */
+  const bottom=rows-2;
+  let s='';
+  const mix=(t)=>{const a=[255,255,255],b=[0x5E,0x61,0x67];return'#'+a.map((v,i)=>Math.round(v+(b[i]-v)*t).toString(16).padStart(2,'0')).join('')};
+  const x0=Math.round((w-cols*c)/2);
+  for(let r=0;r<bottom;r++){
+    const o=outer(r),inn=inner(r),col=mix(Math.min(1,r/(bottom-1)));
+    const runs=[];
+    if(inn===Infinity||inn>cols/2)runs.push([o,cols-1-o]);
+    else{runs.push([o,inn-1]);runs.push([cols-inn,cols-1-o])}
+    for(const [a,b] of runs) if(b>=a)s+=`<rect x="${x0+a*c}" y="${r*c}" width="${(b-a+1)*c}" height="${c}" fill="${col}"/>`;
+  }
+  /* floor glow under the opening */
+  const fr=bottom,lim=['#6A8227','#3A4716','#1D240C'];
+  for(let k=0;k<2;k++){const a=3+k*2,b=cols-4-k*2;if(b>a)s+=`<rect x="${x0+a*c}" y="${(fr+k)*c}" width="${(b-a+1)*c}" height="${c}" fill="${lim[k]}"/>`}
+  box.innerHTML=`<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">${s}</svg>`;
+}
+drawArch();
+if('ResizeObserver' in window)new ResizeObserver(()=>drawArch()).observe($('gatewrap'));else addEventListener('resize',drawArch);
+
+/* ---- engine ---- */
+let Q=null;
+try{Q=await import('/qgate.js')}catch(e){console.warn('engine not loaded',e)}
+
+const S={owner:null,account:null,fee:null,dest:'quantus',gateBal:null,depositAddr:null,walletLamports:null,phase:'idle',busy:false,qseq:0};
+const DEST={quantus:{asset:'nep141:qtc.omft.near',eta:'~67 s',unit:'QTC'},solana:{asset:'1cs_v1:sol:spl:Bn9oW3GVKQdgNJG5w5P53dbuZfUtAehwFAniZYry68T8',eta:'~9 s',unit:'QTC'},back:{asset:'nep141:sol.omft.near',eta:'~20 s',unit:'SOL'}};
+const MIN=50_000_000n;
+
+const msg=(html)=>{const m=$('msg');if(!html){m.hidden=true;m.innerHTML='';return}m.innerHTML=html;m.hidden=false};
+const errText=e=>{const t=(e&&e.message)||String(e);if(/User rejected|rejected the request|cancel/i.test(t))return'You cancelled in Phantom.';return t};
+
+function lamportsIn(){return Q?Q.lamportsOf($('amt').value):null}
+function recipient(){
+  if(S.dest==='quantus'){const v=$('qz').value.trim();return v&&Q&&Q.parseQuantusAddress(v).ok?v:null}
+  return S.owner;
+}
+function setStep(n,state,text){const li=$('s'+n);li.classList.remove('active','done','work');if(state)state.split(' ').forEach(c=>li.classList.add(c));if(text!=null)$('s'+n+'t').innerHTML=text}
+
+function render(){
+  const conn=!!S.owner;
+  $('connect').hidden=conn;$('who').hidden=!conn;
+  if(conn)$('whoAddr').textContent=Q.fmt.short(S.owner,4,4);
+  $('qzField').hidden=S.dest!=='quantus';$('solField').hidden=S.dest!=='solana';
+  $('etaTxt').textContent=DEST[S.dest].eta;
+  document.querySelectorAll('.seg button').forEach(b=>{const on=b.dataset.dest===S.dest;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)});
+  $('qzHint').hidden=!!$('qz').value;
+  $('maxBtn').hidden=!(conn&&S.walletLamports!==null);
+  $('walletBal').textContent=conn&&S.walletLamports!==null?'Phantom: '+Q.fmt.sol(S.walletLamports)+' SOL':'';
+  const lam=lamportsIn();const bps=S.fee?S.fee.fee_bps:50;
+  $('feeTxt').textContent=lam&&lam>0n&&Q?Q.fmt.sol(Q.feeOf(lam,bps),6)+' SOL':'—';
+  const bal=S.gateBal!==null&&S.gateBal>0n;
+  $('gateBal').hidden=!(conn&&bal&&!S.busy);
+  if(bal)$('gateBalAmt').textContent=Q.fmt.sol(S.gateBal,6);
+  // step 1
+  const b1=$('b1'),b2=$('b2');
+  if(!conn){b1.textContent=Q&&!Q.provider()?'Get Phantom':'Connect Phantom';b1.disabled=!Q}
+  else{b1.textContent=bal?'Load more':'Load the gate';b1.disabled=S.busy||!lam||lam<MIN||!S.depositAddr||(S.walletLamports!==null&&lam>S.walletLamports)}
+  const recOk=!!recipient();
+  b2.disabled=S.busy||!conn||!bal||!recOk;
+  b2.textContent='Open the gate';
+}
+
+/* ---- live quote preview ---- */
+let qTimer=0;
+function schedulePreview(){clearTimeout(qTimer);qTimer=setTimeout(preview,450)}
+async function preview(){
+  if(!Q)return;
+  const useBal=S.gateBal!==null&&S.gateBal>0n&&!S.busy;
+  const lam=useBal?S.gateBal:lamportsIn();
+  const out=$('outVal'),note=$('qNote');
+  $('outUnit').textContent=DEST[S.dest].unit;
+  if(!lam||lam<=0n){out.textContent='—';out.classList.add('wait');note.hidden=true;return}
+  if(!useBal&&lam<MIN){out.textContent='—';out.classList.add('wait');note.textContent='The gate takes 0.05 SOL or more.';note.hidden=false;return}
+  const id=++S.qseq;out.classList.add('wait');
+  try{
+    const r=await Q.preview({destinationAsset:DEST[S.dest].asset,lamports:lam,signerId:S.account||undefined,recipient:recipient()||undefined});
+    if(id!==S.qseq)return;
+    const n=Number(r.amount_out_formatted);
+    out.textContent=Number.isFinite(n)?Q.fmt.num(n,n<10?4:2):(r.amount_out_formatted||'—');
+    out.classList.remove('wait');
+    note.textContent=(useBal?'For the '+Q.fmt.sol(lam,6)+' SOL in your gate':'For '+Q.fmt.sol(lam,6)+' SOL')+(r.amount_out_usd?' · ≈ $'+Number(r.amount_out_usd).toFixed(2):'')+' · live 1Click quote';
+    note.hidden=false;
+  }catch(e){
+    if(id!==S.qseq)return;
+    out.textContent='—';note.textContent='No quote right now: '+errText(e);note.hidden=false;
+  }
+}
+
+/* ---- wallet + gate state ---- */
+async function refreshGate(){
+  if(!S.account)return null;
+  try{
+    const g=await Q.api.gate(S.account);
+    S.depositAddr=g.deposit_address||S.depositAddr;
+    if(g.balance!==null&&g.balance!==undefined)S.gateBal=BigInt(g.balance);
+    if(!g.deposit_address)msg('The NEAR Intents bridge did not give a deposit address yet. Reload in a moment.');
+    return g;
+  }catch(e){msg('Could not read your gate: '+esc(errText(e)));return null}
+}
+async function refreshWallet(){if(!S.owner)return;try{S.walletLamports=await Q.solBalance(S.owner)}catch(e){S.walletLamports=null}}
+
+async function onConnected(owner){
+  S.owner=owner;S.account=Q.accountIdOf(owner);msg('');
+  render();
+  await Promise.all([refreshGate(),refreshWallet(),S.fee?null:Q.api.fee().then(f=>S.fee=f).catch(()=>{S.fee=null})]);
+  if(S.gateBal!==null&&S.gateBal>0n){setStep(1,'done','<b class="lime">'+Q.fmt.sol(S.gateBal,6)+' SOL</b> is already in your gate.');setStep(2,'active')}
+  render();schedulePreview();
+}
+
+async function doConnect(){
+  if(!Q)return;
+  if(!Q.provider()){
+    const mobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    if(mobile){location.href='https://phantom.app/ul/browse/'+encodeURIComponent(location.href)+'?ref='+encodeURIComponent(location.origin);return}
+    msg('Phantom is not installed in this browser. <a href="https://phantom.app/download" target="_blank" rel="noopener">Get Phantom</a>, then reload this page.');return;
+  }
+  try{await onConnected(await Q.connect())}catch(e){msg(esc(errText(e)))}
+}
+
+/* ---- step 1: load ---- */
+async function doLoad(){
+  if(!S.owner)return doConnect();
+  const lam=lamportsIn();
+  if(!lam||lam<MIN){$('amtErr').textContent='The gate takes 0.05 SOL or more.';$('amtErr').hidden=false;return}
+  if(!S.fee||!S.fee.fee_wallet){try{S.fee=await Q.api.fee()}catch(e){msg('The fee settings could not be read: '+esc(errText(e)));return}}
+  msg('');S.busy=true;render();
+  const base=S.gateBal||0n;
+  setStep(1,'active work','Approve the transaction in Phantom…');
+  try{
+    const r=await Q.loadGate({owner:S.owner,depositAddress:S.depositAddr,feeWallet:S.fee.fee_wallet,feeBps:S.fee.fee_bps,lamports:lam});
+    const link='<a href="https://solscan.io/tx/'+esc(r.sig)+'" target="_blank" rel="noopener">tx ↗</a>';
+    setStep(1,'active work','Sent '+link+'. SOL crossing into NEAR Intents… usually 1–3 min.');
+    const st=await Q.confirm(r.sig);
+    if(st==='failed'){setStep(1,'active','The transaction failed on Solana '+link+'. Nothing was moved.');S.busy=false;render();return}
+    const g=await Q.waitCredited(S.account,base+1n,{onTick:g=>{if(g.balance!==null)S.gateBal=BigInt(g.balance)}});
+    S.busy=false;
+    if(!g){setStep(1,'active','Still crossing '+link+'. Leave this page open or come back later: the SOL will be in your gate.');render();return}
+    S.gateBal=BigInt(g.balance);
+    setStep(1,'done','<b class="lime">'+Q.fmt.sol(S.gateBal,6)+' SOL</b> is in your gate '+link+'.');setStep(2,'active');
+    refreshWallet().then(render);render();schedulePreview();
+  }catch(e){S.busy=false;setStep(1,'active','Your SOL goes into your own NEAR Intents account. One Phantom transaction.');msg(esc(errText(e)));render()}
+}
+
+/* ---- step 2: open (or send back) ---- */
+async function doOpen(back){
+  if(!S.owner||S.gateBal===null||S.gateBal<=0n)return;
+  const d=back?DEST.back:DEST[S.dest];
+  const rec=back?S.owner:recipient();
+  if(!rec){$('qzErr').textContent='Paste a valid Quantus address first.';$('qzErr').hidden=false;$('qz').focus();return}
+  msg('');S.busy=true;render();
+  const tr=$('track');tr.hidden=true;
+  const where=back?'your Phantom':S.dest==='quantus'?'Quantus':'your Phantom';
+  try{
+    const r=await Q.openGate({owner:S.owner,destinationAsset:d.asset,recipient:rec,amount:S.gateBal,onStage:(st,q)=>{
+      if(st==='quote')setStep(2,'active work','Getting the 1Click quote… this can take up to 25 s.');
+      if(st==='intent')setStep(2,'active work','Quote ≈ '+esc(q.amount_out_formatted)+' '+d.unit+'. Preparing the intent…');
+      if(st==='sign')setStep(2,'active work','Sign the message in Phantom. It swaps ≈ '+esc(q.amount_out_formatted)+' '+d.unit+' to '+where+'.');
+      if(st==='submit')setStep(2,'active work','Submitting your signed intent…');
+    }});
+    setStep(2,'active work','Crossing to '+where+'…');
+    tr.hidden=false;tr.innerHTML='<b>Intent</b> <code>'+esc(Q.fmt.short(r.intentHash||'',8,8))+'</code><br>Status: <b id="trS">submitted</b>';
+    const fin=await Q.track(r.depositAddress,{onUpdate:s=>{const el=document.getElementById('trS');if(el)el.textContent=s.label}});
+    S.busy=false;
+    if(fin&&fin.phase==='done'){
+      const hashes=(fin.destination_txs||[]).map(h=>S.dest==='quantus'&&!back?'<code>'+esc(h.hash)+'</code>':'<a href="https://solscan.io/tx/'+esc(h.hash)+'" target="_blank" rel="noopener">'+esc(Q.fmt.short(h.hash,8,8))+' ↗</a>').join('<br>');
+      setStep(2,'done','<b class="lime">Arrived: '+esc(fin.amount_out||'')+' '+d.unit+'</b> on '+(S.dest==='quantus'&&!back?'Quantus':'Solana')+'.');
+      tr.innerHTML='<span class="ok">■ '+esc(fin.label)+'</span> · '+esc(fin.amount_in||'')+' SOL → '+esc(fin.amount_out||'')+' '+d.unit+(hashes?'<br>Destination tx:<br>'+hashes:'');
+    }else if(fin&&fin.phase==='refunded'){
+      setStep(2,'active','Refunded: the SOL is back in your gate. Open it again or send it back to Phantom.');
+      tr.innerHTML='<b>'+esc(fin.label)+'</b>'+(fin.refunded?' · '+esc(fin.refunded)+' SOL':'');
+    }else if(fin&&fin.phase==='failed'){
+      setStep(2,'active','The swap did not go through. Your SOL stays in your gate.');tr.innerHTML='<b>'+esc(fin.label)+'</b>';
+    }else{
+      setStep(2,'active','Still working. Leave this page open; the status updates when 1Click reports it.');
+    }
+    await refreshGate();refreshWallet().then(render);
+    if(S.gateBal!==null&&S.gateBal<=0n)setStep(1,'active','Load again any time.');
+    render();schedulePreview();
+  }catch(e){S.busy=false;setStep(2,'active','Sign one message. The SOL in your gate swaps into QTC and is sent out.');msg(esc(errText(e)));render()}
+}
+
+/* ---- inputs ---- */
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{S.dest=b.dataset.dest;render();schedulePreview()}));
+$('qz').addEventListener('input',()=>{const v=$('qz').value.trim();const e=$('qzErr');
+  if(!v||!Q){e.hidden=true}else{const r=Q.parseQuantusAddress(v);e.hidden=r.ok;if(!r.ok)e.textContent=r.reason}
+  render();schedulePreview()});
+$('amt').addEventListener('input',()=>{$('amtErr').hidden=true;render();schedulePreview()});
+document.querySelectorAll('.chips button').forEach(b=>b.addEventListener('click',()=>{
+  if(b.dataset.a==='max'){if(S.walletLamports===null)return;const bps=S.fee?S.fee.fee_bps:50;let m=S.walletLamports-10_000_000n;m=m*10000n/(10000n+BigInt(bps));if(m<0n)m=0n;$('amt').value=(Number(m/1000n)/1e6).toFixed(6).replace(/\.?0+$/,'')}
+  else $('amt').value=b.dataset.a;
+  $('amtErr').hidden=true;render();schedulePreview()}));
+$('connect').addEventListener('click',doConnect);
+$('disc').addEventListener('click',async()=>{await Q.disconnect();Object.assign(S,{owner:null,account:null,gateBal:null,depositAddr:null,walletLamports:null});setStep(1,'active','Your SOL goes into your own NEAR Intents account. One Phantom transaction.');setStep(2,'');render();schedulePreview()});
+$('b1').addEventListener('click',()=>{S.owner?doLoad():doConnect()});
+$('b2').addEventListener('click',()=>doOpen(false));
+$('balOpen').addEventListener('click',()=>{if(!recipient()){$('qzErr').textContent='Paste your Quantus address, then open the gate.';$('qzErr').hidden=false;$('qz').focus();return}doOpen(false)});
+$('balBack').addEventListener('click',()=>doOpen(true));
+
+if(Q){
+  render();schedulePreview();
+  Q.connect({silent:true}).then(onConnected).catch(()=>{});
+  Q.api.fee().then(f=>{S.fee=f;render()}).catch(()=>{});
+}else{msg('The gate engine did not load. Reload the page.')}
+
+/* ---- copies ---- */
+(function copies(){
+  const grid=$('copyGrid');
+  grid.innerHTML=Array.from({length:6},()=>'<div class="copy skc sk"></div>').join('');
+  const load=Q?Q.api.copies():fetch('/api/copies').then(r=>r.json());
+  load.then(j=>{
+    grid.setAttribute('aria-busy','false');
+    const list=(j&&j.copies)||[];
+    if(!list.length){grid.innerHTML='<p class="empty">Jupiter lists no Solana token named QTC or Quantus right now.</p>';return}
+    const f=Q?Q.fmt:{usd:v=>v==null?'—':'$'+Math.round(v),short:s=>s,num:v=>v};
+    grid.innerHTML=list.map(c=>'<article class="copy"><span class="tag">Copy · <em>not QTC</em></span><div class="row">'+(okUrl(c.icon)?'<img src="'+esc(c.icon)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement(\'span\'),{className:\'ph\'}))">':'<span class="ph"></span>')+'<div class="nm"><b>'+esc(c.name||c.symbol)+'</b><span>$'+esc(c.symbol)+'</span></div></div><dl><div><dt>Mint</dt><dd><a href="https://solscan.io/token/'+esc(c.mint)+'" target="_blank" rel="noopener">'+esc(f.short(c.mint,4,4))+'</a></dd></div><div><dt>Mcap</dt><dd>'+esc(f.usd(c.mcap))+'</dd></div></dl></article>').join('');
+    $('copyCnt').textContent=list.length+(list.length===1?' copy':' copies')+' found on Jupiter · refreshed every 10 min';$('copyCnt').hidden=false;
+  }).catch(()=>{grid.setAttribute('aria-busy','false');grid.innerHTML='<p class="empty">Jupiter did not answer. The list reloads with the page.</p>'});
+})();
+
+/* ---- stats ---- */
+(function stats(){
+  const load=Q?Q.api.stats():fetch('/api/stats').then(r=>r.json());
+  const put=(id,v)=>{$(id).textContent=v};
+  load.then(j=>{
+    $('statGrid').setAttribute('aria-busy','false');
+    put('stGates',j.gates_opened==null?'—':Number(j.gates_opened).toLocaleString('en-US'));
+    put('stFees',j.fees_collected_sol==null?'—':Number(j.fees_collected_sol).toLocaleString('en-US',{maximumFractionDigits:3}));
+    if(j.fees_collected_usd!=null)put('stFeesUsd','≈ $'+Number(j.fees_collected_usd).toLocaleString('en-US',{maximumFractionDigits:0})+' into the fee wallet');
+    put('stBurn',j.qgate_burned==null?'—':(Q?Q.fmt.num(j.qgate_burned):String(j.qgate_burned)));
+    if(j.fee_wallet)$('stWallet').innerHTML='Fee wallet <a href="https://solscan.io/account/'+esc(j.fee_wallet)+'" target="_blank" rel="noopener">'+esc(j.fee_wallet.slice(0,4)+'…'+j.fee_wallet.slice(-4))+'</a>';
+  }).catch(()=>{$('statGrid').setAttribute('aria-busy','false');['stGates','stFees','stBurn'].forEach(id=>put(id,'—'))});
+})();
+</script>
+</body>
+</html>
