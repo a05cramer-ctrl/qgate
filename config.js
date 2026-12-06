@@ -1,1 +1,1 @@
-window.QGATE_CFG={NAME:"QUANTUM GATE",TICKER:"QGATE",CA:"",CHAIN:"solana",PAD:"pump.fun",X:"",BUY:"",CHART:""};
+window.QGATE_CFG={NAME:"QUANTUM GATE",TICKER:"QGATE",CA:"z6hWS7yUVpoGLVuwwgiyfxWSEun2XgnPq3wieRUpump",CHAIN:"solana",PAD:"pump.fun",X:"https://x.com/usequantumgate",BUY:"https://pump.fun/coin/z6hWS7yUVpoGLVuwwgiyfxWSEun2XgnPq3wieRUpump",CHART:"https://gmgn.ai/sol/token/z6hWS7yUVpoGLVuwwgiyfxWSEun2XgnPq3wieRUpump"};
